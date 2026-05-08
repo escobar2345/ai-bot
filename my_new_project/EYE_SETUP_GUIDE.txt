@@ -1,0 +1,134 @@
+================================================================================
+🤖 EYE.PY - FREE LOCAL SCREEN ANALYSIS SETUP GUIDE
+================================================================================
+
+Your eye.py has been updated to use Ollama + Llava - completely free, zero API costs!
+
+================================================================================
+📋 ONE-TIME SETUP (Just 3 steps)
+================================================================================
+
+STEP 1: Download Ollama
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   1. Visit: https://ollama.ai
+   2. Download Ollama for Windows
+   3. Run the installer
+   4. It will start automatically
+
+STEP 2: Pull the Free Vision Model
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   1. Open PowerShell (press Windows key, type "powershell", press Enter)
+   2. Run this command:
+      
+      ollama pull llava
+      
+   3. Wait for it to download (~5 GB, takes 5-10 minutes on good internet)
+   4. When it says "success", you're done with this step
+
+STEP 3: Start Ollama Server
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Option A (Easy - Recommended):
+   • Ollama should start automatically. Look for the Ollama icon in system tray
+   • If not, run: ollama serve
+   
+   Option B (Manual):
+   1. Open PowerShell
+   2. Run: ollama serve
+   3. Leave it running in the background
+   4. You'll see: "Listening on localhost:11434"
+
+================================================================================
+🚀 RUNNING THE EYE ANALYZER
+================================================================================
+
+Once setup is complete, run your eye.py:
+
+   python eye.py
+   
+OR directly in VS Code:
+
+   1. Open eye.py
+   2. Press Ctrl+Shift+D to open Debug view
+   3. Click "Run and Debug" or press F5
+
+The script will:
+   ✅ Connect to Ollama
+   ✅ Start your screen share server
+   ✅ Begin analyzing your screen every 10 seconds
+   ✅ Show detailed descriptions of what's happening on screen
+   ✅ Cost you ZERO dollars
+
+Press Ctrl+C to stop
+
+================================================================================
+💡 WHAT YOU GET
+================================================================================
+
+✅ COMPLETELY FREE - No API costs, no subscriptions
+✅ 100% PRIVATE - All analysis stays on your computer
+✅ OFFLINE - Works without internet (after initial model download)
+✅ SMART - Vision AI understands what's on your screen
+✅ FAST - Runs on your local GPU (if available)
+
+================================================================================
+🔧 TROUBLESHOOTING
+================================================================================
+
+Problem: "Ollama not accessible"
+→ Make sure Ollama is running (ollama serve)
+
+Problem: "Model 'llava' not found"
+→ Pull it: ollama pull llava
+
+Problem: Analysis is slow
+→ This is normal. Llava takes 5-10 seconds per analysis
+→ It's running on your computer, not limited by API quotas
+
+Problem: "Connection refused"
+→ Check Ollama is running
+→ Try restarting Ollama: ollama serve
+
+================================================================================
+📊 PERFORMANCE TIPS
+================================================================================
+
+• Timeout is set to 60 seconds - Llava can take time
+• Temperature set to 0.3 (factual, not creative)
+• Response limited to 200 tokens (concise)
+• Analysis every 10 seconds (adjust in code if needed)
+
+To make it faster, you can:
+1. Use a smaller model: ollama pull bakllava (faster, slightly less accurate)
+2. Change DEFAULT_INTERVAL_SECS in eye.py
+3. Lower the screen resolution captured
+
+================================================================================
+🎓 OPTIONAL: Advanced Configuration
+================================================================================
+
+You can customize eye.py:
+
+Change the model:
+   OLLAMA_MODEL = "bakllava"  # Faster version (3B vs 11B)
+
+Change analysis frequency:
+   DEFAULT_INTERVAL_SECS = 20  # Analyze every 20 seconds instead of 10
+
+Custom prompt:
+   DEFAULT_ANALYSIS_PROMPT = "What trading opportunities are visible?"
+
+Set Ollama URL in .env:
+   OLLAMA_API_URL=http://localhost:11434
+   OLLAMA_MODEL=llava
+
+================================================================================
+✅ YOU'RE ALL SET!
+================================================================================
+
+Your eye.py is now using completely free, local AI.
+No more API errors, no costs, all your data stays on your computer.
+
+Enjoy! 🚀
+
+Questions? Check Ollama docs: https://github.com/ollama/ollama
+================================================================================

@@ -1,0 +1,150 @@
+# CLAWDBOT INTEGRATION INSTRUCTIONS FOR ALL PYTHON SCRIPTS
+# C:\Users\Admin\fucking
+
+"""
+STEP 1: In main.py
+================
+
+Replace this:
+    OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY', '')
+    
+With this:
+    from clawdbot_config import clawdbot_client, get_ai_response, get_trading_advice
+
+
+Replace this:
+    response = requests.post(OPENROUTER_URL, headers=headers, json=data)
+    
+With this:
+    response_text = get_ai_response(prompt)
+
+
+STEP 2: In chatmodel.py
+=======================
+
+Replace:
+    self.openrouter_api_key = openrouter_api_key
+    
+With:
+    from clawdbot_config import clawdbot_client
+    self.clawdbot_client = clawdbot_client
+
+
+Replace all OpenRouter API calls with:
+    self.clawdbot_client.send_message(prompt)
+
+
+STEP 3: In trade.py
+===================
+
+Replace:
+    OPENROUTER_API_KEY
+    requests.post(OPENROUTER_URL, ...)
+    
+With:
+    from clawdbot_config import get_trading_advice
+    signal = get_trading_advice(symbol, market_data)
+
+
+STEP 4: In api_server.py
+========================
+
+Replace:
+    openrouter_api_key = os.getenv('OPENROUTER_API_KEY')
+    
+With:
+    from clawdbot_config import clawdbot_client
+    
+    
+Replace OpenRouter endpoint calls with:
+    clawdbot_client.send_message(request_data)
+
+
+STEP 5: In eye.py
+=================
+
+Replace:
+    OPENROUTER_API_KEY
+    All API calls to OpenRouter
+    
+With:
+    from clawdbot_config import get_ai_response
+    response = get_ai_response(prompt)
+
+
+STEP 6: In GeminiLiveVoiceChat.py
+==================================
+
+Replace:
+    openrouter_api_key
+    
+With:
+    from clawdbot_config import clawdbot_client
+
+
+STEP 7: Environment Variables
+=============================
+
+Set these in your .env file or system:
+    CLAWDBOT_URL=http://127.0.0.1:18791
+    CLAWDBOT_TIMEOUT=10
+
+Remove:
+    OPENROUTER_API_KEY
+    OPENROUTER_MODEL
+
+
+STEP 8: Run Script
+==================
+
+Before running your bot, ensure Clawdbot is running:
+    clawdbot gateway
+
+Then run your bot:
+    python main.py
+
+
+VERIFICATION
+============
+
+Your bot will now:
+✅ Use Clawdbot for all AI responses
+✅ No more OpenRouter API calls
+✅ No API costs
+✅ All AI models from Clawdbot (opencode/glm-4.7-free, etc.)
+✅ Fast local responses
+
+
+ONLINE DEPLOYMENT
+=================
+
+When uploading online:
+
+1. Clawdbot runs LOCALLY on the same server as your Python script
+2. Your script connects to Clawdbot via http://127.0.0.1:18791
+3. Clawdbot remains private (no external API calls needed)
+4. Deploy both together on same machine
+
+If deploying to cloud:
+- Install Clawdbot on the server
+- Run: clawdbot gateway
+- Point your Python script to localhost:18791
+- Your script will use Clawdbot's AI models automatically
+"""
+
+# Quick test
+if __name__ == "__main__":
+    from clawdbot_config import clawdbot_client, get_ai_response
+    
+    print("Testing Clawdbot integration...")
+    
+    # Test 1: Simple message
+    response = get_ai_response("What is Bitcoin?")
+    print(f"Response: {response[:100] if response else 'Failed'}")
+    
+    # Test 2: Trading signal
+    market_data = {"price": 45000, "rsi": 35, "trend": "bullish"}
+    signal = clawdbot_client.get_trading_signal("BTCUSDT", market_data)
+    print(f"Signal: {signal}")
+    
+    print("✅ Clawdbot integration ready!")

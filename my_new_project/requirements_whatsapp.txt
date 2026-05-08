@@ -1,0 +1,18 @@
+# Add these to your requirements.txt for WhatsApp integration
+
+# HTTP client for async requests
+httpx>=0.25.0
+
+# Already likely installed, but ensure versions:
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+
+# Optional: For ngrok tunneling (public WhatsApp webhooks)
+pyngrok>=5.1.0
+
+# Optional: Twilio SDK (if not using httpx directly)
+# twilio>=8.0.0
+
+# Optional: MessageBird SDK (if not using httpx directly)
+# messagebird>=25.0.0

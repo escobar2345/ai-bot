@@ -1,0 +1,22 @@
+{
+  "name": "Custom_User_Strategy",
+  "bias_type": "trend_following",
+  "indicators": {
+    "trend": []
+  },
+  "entry_conditions": {
+    "trend": []
+  },
+  "exit_conditions": {},
+  "no_trade_conditions": "yes",
+  "flexibility_notes": "the sweep of liquidity",
+  "raw_answers": {
+    "bias": "i wait to see the market trend upward or downward in an higher time frame",
+    "analysis_part1": "a mitigation in an higher time frame order block ",
+    "analysis_part2": "a change of character on a lower time frame",
+    "confirmation": "a trending market",
+    "invalidation": "a consolidating market",
+    "flexibility": "the sweep of liquidity",
+    "no_trade_conditions": "yes"
+  }
+}

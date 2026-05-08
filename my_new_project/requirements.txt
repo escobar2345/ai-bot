@@ -1,0 +1,46 @@
+# Core web framework
+fastapi
+uvicorn[standard]
+pydantic
+
+# Data science and numerical computing
+numpy<2.3.0
+pandas
+scipy
+
+# Machine Learning and AI
+huggingface_hub
+torch
+transformers
+ultralytics
+openai
+openai-whisper
+# paddlepaddle-gpu # Installed manually (see below)
+paddleocr
+
+# Trading and Finance
+MetaTrader5
+pybit
+aiohttp
+requests
+
+# Audio and Voice
+pyaudio
+pyttsx3
+websockets
+
+# GUI and Screen
+opencv-python-headless
+Pillow
+mss
+pyautogui
+
+# Utilities
+python-dotenv
+yt-dlp
+
+# Visualization
+matplotlib
+seaborn
+pandas-ta
+numba==0.61.2

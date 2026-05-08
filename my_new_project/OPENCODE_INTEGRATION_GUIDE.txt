@@ -1,0 +1,295 @@
+================================================================================
+                  HOW TO CONNECT PYTHON SCRIPT TO OPENCODE AI
+================================================================================
+
+Your script is already using AsyncOpenAI client which is OpenAI-compatible.
+OpenCode AI provides an OpenAI-compatible API, so integration is straightforward.
+
+================================================================================
+                              SETUP STEPS
+================================================================================
+
+STEP 1: Set Your OpenCode AI API Key
+────────────────────────────────────────────────────────────────────────────
+
+In PowerShell:
+    $env:OPENCODE_API_KEY = "your-actual-key-here"
+
+To make it permanent:
+    setx OPENCODE_API_KEY "your-actual-key-here"
+
+Then restart PowerShell.
+
+Verify it's set:
+    echo $env:OPENCODE_API_KEY
+
+
+STEP 2: Update Your .env File (Recommended)
+────────────────────────────────────────────────────────────────────────────
+
+Create or update C:\Users\Admin\fucking\my_new_project\.env
+
+Add these lines:
+    OPENCODE_API_KEY=your-actual-api-key-here
+    OPENCODE_API_URL=https://opencode.ai/zen/v1
+    OPENCODE_MODEL=opencode/trinity-large-preview
+
+
+STEP 3: Update Your Python Script
+────────────────────────────────────────────────────────────────────────────
+
+At the TOP of your script, add:
+
+    from dotenv import load_dotenv
+    load_dotenv()
+    
+    # OpenCode AI Configuration
+    OPENCODE_API_KEY = os.getenv("OPENCODE_API_KEY")
+    OPENCODE_API_URL = "https://opencode.ai/zen/v1"
+    OPENCODE_MODEL = "opencode/trinity-large-preview"
+
+
+STEP 4: Update AsyncOpenAI Client Initialization
+────────────────────────────────────────────────────────────────────────────
+
+In your VisionCursorController class:
+
+    def __init__(self, api_key: str, model: str = "opencode/trinity-large-preview"):
+        self.api_key = api_key
+        self.client = AsyncOpenAI(
+            base_url="https://opencode.ai/zen/v1",
+            api_key=api_key,
+        )
+        self.model = model
+
+
+In your OpenCodeAnalyzer class:
+
+    def __init__(self, api_key: str, model: str = "opencode/trinity-large-preview"):
+        self.api_key = api_key
+        self.client = AsyncOpenAI(
+            base_url="https://opencode.ai/zen/v1",
+            api_key=api_key or "dummy_key_to_prevent_init_error",
+        )
+        self.model = model
+
+
+STEP 5: Update TradingAssistant Initialization
+────────────────────────────────────────────────────────────────────────────
+
+In main():
+
+    assistant = TradingAssistant(
+        opencode_api_key=OPENCODE_API_KEY,  # ← Pass the key
+        enable_browser=True,
+        browser_headless=False,
+        enable_tradingview=True,
+        enable_screenshare=True
+    )
+
+    await assistant.start()  # ← MUST call this!
+
+
+================================================================================
+                          COMPLETE INTEGRATION CODE
+================================================================================
+
+Here's a minimal example that connects to OpenCode AI:
+
+────────────────────────────────────────────────────────────────────────────
+
+import os
+import asyncio
+from openai import AsyncOpenAI
+from dotenv import load_dotenv
+
+# Load environment
+load_dotenv()
+
+# OpenCode AI Configuration
+OPENCODE_API_KEY = os.getenv("OPENCODE_API_KEY")
+OPENCODE_API_URL = "https://opencode.ai/zen/v1"
+OPENCODE_MODEL = "opencode/trinity-large-preview"
+
+class SimpleOpenCodeAI:
+    def __init__(self, api_key: str):
+        self.client = AsyncOpenAI(
+            base_url=OPENCODE_API_URL,
+            api_key=api_key,
+        )
+        self.model = OPENCODE_MODEL
+    
+    async def chat(self, message: str) -> str:
+        """Simple chat with OpenCode AI"""
+        try:
+            completion = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": message}],
+                max_tokens=1000,
+                temperature=0.7
+            )
+            return completion.choices[0].message.content
+        except Exception as e:
+            return f"Error: {e}"
+
+async def main():
+    # Initialize
+    ai = SimpleOpenCodeAI(OPENCODE_API_KEY)
+    
+    # Test connection
+    response = await ai.chat("Hello! What is 2+2?")
+    print(f"AI: {response}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+Problem: "OPENCODE_API_KEY not found"
+Solution: 
+  1. Check .env file exists in your project
+  2. Verify the key is set: echo $env:OPENCODE_API_KEY
+  3. Restart PowerShell after setting environment variable
+
+Problem: "Connection refused" or "Cannot reach server"
+Solution:
+  1. Check API URL: https://opencode.ai/zen/v1
+  2. Verify your internet connection
+  3. Check if OpenCode AI service is running on your system
+
+Problem: "Invalid API key"
+Solution:
+  1. Verify key is correct: opencode config
+  2. Check for trailing spaces in .env
+  3. Get a fresh key from OpenCode AI
+
+Problem: "Model not found: opencode/trinity-large-preview"
+Solution:
+  1. Verify model name is correct
+  2. Check available models: opencode models
+  3. Use a different model if needed
+
+================================================================================
+                          TESTING CONNECTION
+================================================================================
+
+Test 1: Check if OpenCode AI CLI works
+    opencode --help
+
+Test 2: Check configuration
+    opencode config
+
+Test 3: List available models
+    opencode models
+
+Test 4: Test Python connection with this script:
+
+────────────────────────────────────────────────────────────────────────────
+
+import os
+import asyncio
+from openai import AsyncOpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+
+async def test_connection():
+    api_key = os.getenv("OPENCODE_API_KEY")
+    
+    if not api_key:
+        print("❌ API key not found!")
+        return
+    
+    print(f"✓ API Key found: {api_key[:20]}...")
+    
+    client = AsyncOpenAI(
+        base_url="https://opencode.ai/zen/v1",
+        api_key=api_key,
+    )
+    
+    try:
+        completion = await client.chat.completions.create(
+            model="opencode/trinity-large-preview",
+            messages=[{"role": "user", "content": "Say hello"}],
+            max_tokens=100
+        )
+        print(f"✓ Connection successful!")
+        print(f"Response: {completion.choices[0].message.content}")
+    except Exception as e:
+        print(f"❌ Connection failed: {e}")
+
+asyncio.run(test_connection())
+
+────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+                          API PARAMETERS
+================================================================================
+
+When calling OpenCode AI, use these parameters:
+
+    base_url = "https://opencode.ai/zen/v1"
+    model = "opencode/trinity-large-preview"
+    api_key = your-opencode-ai-key
+    
+    completion = await client.chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": "Your prompt"}],
+        max_tokens=2000,
+        temperature=0.7,
+        top_p=0.9
+    )
+
+Available parameters:
+    • max_tokens: Maximum response length (default: 2000)
+    • temperature: Creativity level 0-1 (default: 0.7)
+    • top_p: Nucleus sampling (default: 0.9)
+    • frequency_penalty: Reduce repetition (default: 0)
+    • presence_penalty: Encourage new topics (default: 0)
+
+================================================================================
+                          VISION/IMAGE SUPPORT
+================================================================================
+
+To send images to OpenCode AI Trinity model:
+
+    content = [
+        {"type": "text", "text": "Analyze this image:"},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64_data}"}}
+    ]
+    
+    completion = await client.chat.completions.create(
+        model="opencode/trinity-large-preview",
+        messages=[{"role": "user", "content": content}],
+        max_tokens=2000
+    )
+
+================================================================================
+                          QUICK REFERENCE
+================================================================================
+
+API URL:              https://opencode.ai/zen/v1
+Model Name:           opencode/trinity-large-preview
+Authentication:       Bearer token (your API key)
+Request Type:         POST
+Content Type:         application/json
+OpenAI Compatible:    YES ✓
+
+Example Request:
+    POST https://opencode.ai/zen/v1/chat/completions
+    Authorization: Bearer YOUR_API_KEY
+    Content-Type: application/json
+    
+    {
+        "model": "opencode/trinity-large-preview",
+        "messages": [{"role": "user", "content": "Hello"}],
+        "max_tokens": 1000
+    }
+
+================================================================================

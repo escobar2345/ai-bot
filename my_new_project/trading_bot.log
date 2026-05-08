@@ -1,0 +1,64 @@
+2026-01-02 11:21:53,131 - INFO - No previous state found
+mt52026-01-02 11:59:44,950 - INFO - No previous state found
+2026-01-02 12:59:37,710 - INFO - No previous state found
+2026-01-02 12:59:37,712 - WARNING - OPENROUTER_API_KEY not found. AI analysis will be disabled.
+2026-01-17 02:32:52,630 - INFO - Opening tunnel named: http-8000-f26b0eac-9c0a-439a-a90d-0f7f61b6dbe3
+2026-01-17 02:32:52,638 - INFO - Overriding default auth token
+2026-01-17 02:32:54,301 - INFO - t=2026-01-17T02:32:54+0100 lvl=info msg="no configuration paths supplied"
+2026-01-17 02:32:54,302 - INFO - t=2026-01-17T02:32:54+0100 lvl=info msg="using configuration at default config path" path=C:\\Users\\Admin\\AppData\\Local/ngrok/ngrok.yml
+2026-01-17 02:32:54,303 - INFO - t=2026-01-17T02:32:54+0100 lvl=info msg="open config file" path=C:\\Users\\Admin\\AppData\\Local\\ngrok\\ngrok.yml err=nil
+2026-01-17 02:32:54,303 - INFO - t=2026-01-17T02:32:54+0100 lvl=info msg="FIPS 140 mode" enabled=false
+2026-01-17 02:32:54,344 - INFO - t=2026-01-17T02:32:54+0100 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-01-17 02:32:55,443 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg="update available" obj=updater
+2026-01-17 02:32:55,467 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg="client session established" obj=tunnels.session
+2026-01-17 02:32:55,469 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-01-17 02:32:55,518 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=start pg=/api/tunnels id=80ef8749925e630b
+2026-01-17 02:32:55,522 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=end pg=/api/tunnels id=80ef8749925e630b status=200 dur=505.7µs
+2026-01-17 02:32:55,523 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=start pg=/api/tunnels id=62b19f24aa994dee
+2026-01-17 02:32:55,524 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=end pg=/api/tunnels id=62b19f24aa994dee status=200 dur=0s
+2026-01-17 02:32:55,525 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=start pg=/api/tunnels id=6fbde050e6b4248d
+2026-01-17 02:32:55,526 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=end pg=/api/tunnels id=6fbde050e6b4248d status=200 dur=454.6µs
+2026-01-17 02:32:55,527 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=start pg=/api/tunnels id=a8cd11f74356d20c
+2026-01-17 02:32:55,967 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg="started tunnel" obj=tunnels name=http-8000-f26b0eac-9c0a-439a-a90d-0f7f61b6dbe3 addr=http://localhost:8000 url=https://virtual-femininely-jinny.ngrok-free.dev
+2026-01-17 02:32:55,968 - INFO - t=2026-01-17T02:32:55+0100 lvl=info msg=end pg=/api/tunnels id=a8cd11f74356d20c status=201 dur=441.9748ms
+2026-01-17 02:34:01,373 - INFO - t=2026-01-17T02:34:01+0100 lvl=info msg="join connections" obj=join id=ccb54b385b48 l=127.0.0.1:8000 r=135.129.124.218:23619
+2026-01-17 02:35:16,745 - INFO - t=2026-01-17T02:35:16+0100 lvl=info msg="received stop request" obj=app stopReq="{err:<nil> restart:false}"
+2026-01-17 02:35:16,746 - INFO - t=2026-01-17T02:35:16+0100 lvl=info msg="session closing" obj=tunnels.session err=nil
+2026-01-17 02:35:16,747 - INFO - t=2026-01-17T02:35:16+0100 lvl=info msg="accept failed" obj=tunnels.session obj=csess id=1ecbc1aa3ce2 err="reconnecting session closed"
+2026-01-17 02:35:16,748 - INFO - t=2026-01-17T02:35:16+0100 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=bcaaa6e43fb73fbcb9c6f90ae3e58e5a
+2026-01-17 02:35:16,749 - WARNING - t=2026-01-17T02:35:16+0100 lvl=warn msg="Stopping forwarder" name=http-8000-f26b0eac-9c0a-439a-a90d-0f7f61b6dbe3 acceptErr="failed to accept connection: Listener closed"
+2026-01-19 17:52:14,431 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:52:18,568 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:30,321 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:34,482 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:35,427 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:52:38,110 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:38,697 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:52:47,207 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:48,108 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:52:51,602 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:52,195 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:52:55,735 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:52:56,333 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:53:05,217 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:53:19,123 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:53:20,058 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:53:29,998 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:53:41,349 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:53:42,483 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:53:48,681 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:53:49,712 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:54:20,274 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:54:21,250 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:54:23,329 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:54:35,725 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:54:43,410 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:54:44,362 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:54:51,202 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:54:52,169 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:55:02,362 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:55:03,325 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:55:43,629 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:55:44,848 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"
+2026-01-19 17:56:39,610 - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en-US&model=nova-3&smart_format=true "HTTP/1.1 200 OK"
+2026-01-19 17:56:40,634 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/pAJYohBhBNuIt4B4AzY9 "HTTP/1.1 200 OK"

@@ -1,0 +1,18 @@
+{
+  "initial_capital": 10000,
+  "final_equity": 12026.146026980323,
+  "total_return": 20.261460269803226,
+  "total_return_pct": 20.261460269803226,
+  "sharpe_ratio": 0.9702592138540695,
+  "max_drawdown": -14.00184188490571,
+  "max_drawdown_pct": -14.00184188490571,
+  "total_trades": 4,
+  "winning_trades": 4,
+  "losing_trades": 0,
+  "win_rate": 100.0,
+  "avg_win": 502.2379518585336,
+  "avg_loss": 0,
+  "profit_factor": 0,
+  "total_fees": 86.59081393267716,
+  "avg_trade_duration_days": 37
+}

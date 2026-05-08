@@ -1,0 +1,119 @@
+================================================================================
+                   OPENCODE-AI PATH FIX - RESOLUTION REPORT
+================================================================================
+Date: 2025-02-28
+Issue: Command 'opencode-ai' not found in PowerShell
+
+================================================================================
+                              PROBLEM IDENTIFIED
+================================================================================
+
+❌ ERROR: "opencode-ai : The term 'opencode-ai' is not recognized..."
+
+ROOT CAUSE:
+The OpenCode AI executable was installed but the command wrapper scripts 
+were missing from your npm bin directory.
+
+Installation Location:
+• Executable: C:\Users\Admin\AppData\Roaming\npm\node_modules\
+             .opencode-ai-qSwAQ4qY\node_modules\opencode-windows-x64\bin\opencode.exe
+• Version: 1.2.15
+• Status: Installed but inaccessible from command line
+
+================================================================================
+                              SOLUTION APPLIED
+================================================================================
+
+✅ FIXED: Created missing command wrapper scripts
+
+Files Created:
+1. C:\Users\Admin\AppData\Roaming\npm\opencode.cmd
+   • CMD batch script for Command Prompt
+   
+2. C:\Users\Admin\AppData\Roaming\npm\opencode.ps1
+   • PowerShell script wrapper
+
+Both scripts now route commands to the actual executable:
+→ C:\Users\Admin\AppData\Roaming\npm\node_modules\.opencode-ai-qSwAQ4qY\
+  node_modules\opencode-windows-x64\bin\opencode.exe
+
+================================================================================
+                          WHAT TO DO NOW
+================================================================================
+
+1. ⚠️  RESTART PowerShell completely
+   • Close current PowerShell window
+   • Open a new PowerShell window
+   • This reloads the PATH environment
+
+2. Test the command:
+   PS> opencode --help
+   
+3. Should see OpenCode AI help output
+
+4. If still not working, try:
+   PS> opencode-ai --help
+
+================================================================================
+                          WHAT WAS THE ISSUE
+================================================================================
+
+When npm installs global packages, it should automatically create wrapper 
+scripts (.cmd and .ps1 files) in the npm bin directory that allow you to 
+run commands from anywhere.
+
+These wrappers were missing, even though:
+✓ OpenCode AI was installed
+✓ The actual executable existed
+✓ npm directory was in PATH
+
+The npm installation was incomplete - it only installed the package files 
+but didn't create the command wrappers properly.
+
+================================================================================
+                        TROUBLESHOOTING IF NEEDED
+================================================================================
+
+If 'opencode' still doesn't work after restart:
+
+Option A: Run directly with full path
+PS> C:\Users\Admin\AppData\Roaming\npm\opencode.cmd --help
+
+Option B: Reinstall from scratch
+PS> npm uninstall -g opencode-ai
+PS> npm install -g opencode-ai
+
+Option C: Use absolute path in scripts
+PS> & 'C:\Users\Admin\AppData\Roaming\npm\node_modules\.opencode-ai-qSwAQ4qY\node_modules\opencode-windows-x64\bin\opencode.exe' --help
+
+================================================================================
+                            QUICK REFERENCE
+================================================================================
+
+✅ Executable: opencode.exe (166 MB)
+✅ Location: C:\Users\Admin\AppData\Roaming\npm\node_modules\
+✅ Version: 1.2.15
+✅ API Key: Configured ✓
+✅ Models: 300+ available ✓
+✅ Trinity Model: Ready ✓
+
+================================================================================
+                            NEXT STEPS
+================================================================================
+
+After restarting PowerShell:
+
+1. Test basic command:
+   opencode --help
+
+2. Check configuration:
+   opencode config
+
+3. List available models:
+   opencode models
+
+4. Use in your Python project:
+   • Model name: opencode/trinity-large-preview
+   • Environment: OPENCODE_AI_API_KEY
+
+================================================================================
